@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BibBot (derJacobi)",
-  "version": "0.40.8.1",
+  "version": "0.40.8.2",
   "homepage_url": "https://github.com/derJacobi/bibbot",
   "description": "Vereinfacht die Suche nach Artikeln in der Bibliothek",
   "icons": {

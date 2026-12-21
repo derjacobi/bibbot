@@ -73,8 +73,9 @@ const makeQueryFunc = (
   }
 }
 
-const getDocumentRoot = (node: HTMLElement | Document): Document | HTMLElement =>
-  node.ownerDocument || node
+const getDocumentRoot = (
+  node: HTMLElement | Document,
+): Document | HTMLElement => node.ownerDocument || node
 
 const normalizeWhitespace = (text?: string | null): string =>
   (text || '').replace(/\s+/g, ' ').trim()
@@ -336,7 +337,9 @@ const getFazDate = (root: HTMLElement): string => {
 
   // Skip non-date <time> elements such as reading duration ("3m")
   const timeEls = Array.from(
-    root.querySelectorAll('article header time[datetime], article time[datetime], time[datetime]'),
+    root.querySelectorAll(
+      'article header time[datetime], article time[datetime], time[datetime]',
+    ),
   )
   for (const timeEl of timeEls) {
     const dt = normalizeWhitespace(timeEl.getAttribute('datetime'))
@@ -366,9 +369,7 @@ const getFazDate = (root: HTMLElement): string => {
     }
   }
 
-  const fallbackTimes = Array.from(
-    root.querySelectorAll('article time, time'),
-  )
+  const fallbackTimes = Array.from(root.querySelectorAll('article time, time'))
   for (const timeEl of fallbackTimes) {
     const text = normalizeWhitespace(timeEl.textContent)
     if (text && /\d{1,2}\.\d{1,2}\.\d{4}/.test(text)) {
@@ -466,7 +467,11 @@ const sites: Sites = {
       headline: getSpiegelHeadline,
       teaser: getSpiegelTeaser,
       date: getSpiegelDate,
-      main: ['article [data-area="body"]', 'article section.relative', 'article'],
+      main: [
+        'article [data-area="body"]',
+        'article section.relative',
+        'article',
+      ],
       paywall:
         "article [data-area='paywall'], div[data-area='paywall'], div[data-component='Paywall'], div[data-target-id='paywall'], div[data-target-id*='paywall']",
     },
@@ -1186,19 +1191,27 @@ const sites: Sites = {
     testSetup: getConsentCdnSetup({ pageChanges: false }),
     examples: [
       {
-        url: 'https://www.stuttgarter-zeitung.de/inhalt.probleme-bei-der-abrechnung-warum-ein-stuttgarter-impfarzt-schlaflose-naechte-hatte.98bea27d-f195-4bda-899b-8221d3d7f901.html?reduced=true',
+        url: 'https://www.stuttgarter-zeitung.de/lokales/leonberg/anschlag-auf-israelladen-in-korntal-muenchingen-hagel-wir-sind-hier-mit-viel-glueck-einer-katastrophe-entkommen-79879298.html',
         selectors: {
           query:
-            '"Schlaflose Nächte hat Christian Schweninger hinter sich die vergangenen zweieinhalb Monate seien „heftig“"',
+            'Innenminister Hagel „Wir sind hier mit viel Glück einer Katastrophe entkommen“',
         },
       },
     ],
     selectors: {
-      query: makeQueryFunc('.article-body > p'),
-      date: 'span[itemprop="datePublished"]',
-      paywall: '.mod-paywall',
-      main: '.article-body > p',
+      query: makeQueryFunc(
+        'article h1 span.u-article-header__headline',
+        false,
+        0,
+      ),
+      headline: 'article h1 span.u-article-header__headline',
+      teaser: 'article section.u-article-header > div.fs-4',
+      date: 'article span.u-article-header__time',
+      paywall: '.u-paywall',
+      main: ['article figure', 'article section.u-article-header'],
     },
+    insertAfterMain: true,
+    waitOnLoad: 1000,
     source: 'genios.de',
     sourceParams: {
       dbShortcut: 'STZ',
@@ -1209,19 +1222,26 @@ const sites: Sites = {
     testSetup: getConsentCdnSetup({ pageChanges: false }),
     examples: [
       {
-        url: 'https://www.stuttgarter-nachrichten.de/inhalt.e-mobilitaet-in-stuttgart-zahl-privater-e-ladestellen-waechst-deutlich.a3a5609d-b274-4ac3-a2b1-2558da9a1d69.html?reduced=true',
+        url: 'https://www.stuttgarter-nachrichten.de/lokales/stuttgart/weihnachtssingen-auf-der-waldau-dieses-mal-singt-auch-der-g-block-im-gazi-stadion-mit-79880641.html',
         selectors: {
-          query:
-            '"8400 E-Autos sind in Stuttgart zugelassen Dazu kommen noch mehr als 22 000 Plug-in-Hybride"',
+          query: 'Dieses Mal singt auch der G-Block im Gazi-Stadion mit',
         },
       },
     ],
     selectors: {
-      query: makeQueryFunc('.article-body > p'),
-      date: 'span[itemprop="datePublished"]',
-      paywall: '.mod-paywall',
-      main: '.article-body > p',
+      query: makeQueryFunc(
+        'article h1 span.u-article-header__headline',
+        false,
+        0,
+      ),
+      headline: 'article h1 span.u-article-header__headline',
+      teaser: 'article section.u-article-header > div.fs-4',
+      date: 'article span.u-article-header__time',
+      paywall: '.u-paywall',
+      main: ['article figure', 'article section.u-article-header'],
     },
+    insertAfterMain: true,
+    waitOnLoad: 1000,
     source: 'genios.de',
     sourceParams: {
       dbShortcut: 'STN',
