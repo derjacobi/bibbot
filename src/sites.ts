@@ -1214,8 +1214,13 @@ const sites: Sites = {
     waitOnLoad: 1000,
     source: 'genios.de',
     sourceParams: {
-      dbShortcut: 'STZ',
-      sourceNames: ['Stuttgarter Zeitung'],
+      dbShortcut: 'STZ,STZO,STN,STNO',
+      sourceNames: [
+        'Stuttgarter Zeitung',
+        'Stuttgarter Zeitung online',
+        'Stuttgarter Nachrichten',
+        'Stuttgarter Nachrichten online',
+      ],
     },
   },
   'www.stuttgarter-nachrichten.de': {
@@ -1244,8 +1249,13 @@ const sites: Sites = {
     waitOnLoad: 1000,
     source: 'genios.de',
     sourceParams: {
-      dbShortcut: 'STN',
-      sourceNames: ['Stuttgarter Nachrichten'],
+      dbShortcut: 'STZ,STZO,STN,STNO',
+      sourceNames: [
+        'Stuttgarter Zeitung',
+        'Stuttgarter Zeitung online',
+        'Stuttgarter Nachrichten',
+        'Stuttgarter Nachrichten online',
+      ],
     },
   },
   'www.ostsee-zeitung.de': {
