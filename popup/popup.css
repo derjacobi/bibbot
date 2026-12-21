@@ -23,3 +23,13 @@ ul {
   max-height: 200px;
   overflow-y: scroll;
 }
+
+#fork {
+  margin-top: 10px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+#fork a {
+  color: var(--color-text-secondary);
+}

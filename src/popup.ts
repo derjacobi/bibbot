@@ -5,6 +5,10 @@ document.querySelector('#settings').addEventListener('click', () => {
   console.log('open options page')
 })
 
+const version = (chrome.runtime || browser.runtime).getManifest().version
+document.querySelector('#fork-link').textContent =
+  `Fork von derJacobi · v${version}`
+
 const defaults = {
   keepStats: true,
   stats: {},
@@ -25,6 +29,6 @@ browser.storage.sync.get(defaults).then(function (items) {
   if (count > 0) {
     const stats: HTMLElement = document.querySelector('#stats')
     stats.style.display = 'block'
-    document.body.appendChild(ul)
+    document.body.insertBefore(ul, document.querySelector('#fork'))
   }
 })

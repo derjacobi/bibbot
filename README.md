@@ -1,5 +1,7 @@
 # BibBot
 
+> **Fork von [stefanw/bibbot](https://github.com/stefanw/bibbot).** Änderungen gegenüber dem Original: PR [#749](https://github.com/stefanw/bibbot/pull/749) (Fixes für spiegel.de, faz.net-Unterstützung), Firefox-Fix im Manifest, eigene Firefox-Kennung und Kennzeichnung als Fork (Name, Popup, README). Stand: Dezember 2026, Stefan Jacobi.
+
 [Official website](https://stefanw.github.io/bibbot/)
 
 ## Development
